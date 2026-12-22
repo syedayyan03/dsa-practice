@@ -2,7 +2,7 @@ const KEY="ayyanPrep",fresh=()=>({start:"",days:{},problems:[],revs:[],ready:{},
 let S=fresh();try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ymd=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>ymd(new Date());
-if(!S.start)S.start=today();
+S.start="2026-12-23";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("Could not save. Export a backup now.")}};
 const DAYS=PHASES.flatMap(([ph,first,l],p)=>l.split("|").map((x,i)=>{const[t,sub]=x.split(": ");return{n:first+i,p,ph,t,sub}}));
 const dateOf=n=>{const d=new Date(S.start+"T12:00");d.setDate(d.getDate()+n-1);return ymd(d)};
